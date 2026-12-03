@@ -532,5 +532,577 @@
       floaties.appendChild(heart);
     }
   </script>
+  
+<!-- =========================================
+ ROOZHAN LOVE EXPERIENCE — PREMIUM EDITION
+ Created for Roozhan, from Amir Reza
+ Paste this block just before </body>
+========================================= -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+#rz-premium, #rz-premium * {
+  box-sizing: border-box;
+}
+#rz-premium {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  direction: rtl;
+  font-family: 'Vazirmatn', sans-serif;
+  color: #fff7fb;
+  background:
+    radial-gradient(ellipse at 15% 15%, #713d72 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 85%, #8e3f64 0%, transparent 45%),
+    linear-gradient(135deg,#170e24,#32152f 55%,#1c1028);
+  overflow-y: auto;
+  isolation: isolate;
+}
+#rz-premium button {
+  font-family: inherit;
+  cursor: pointer;
+}
+#rz-premium .rz-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .25;
+  pointer-events: none;
+  animation: rzGlow 9s infinite alternate ease-in-out;
+}
+#rz-premium .rz-g1 { background:#ff75b5;top:-100px;right:-80px; }
+#rz-premium .rz-g2 { background:#b68aff;bottom:-130px;left:-80px;animation-delay:2s; }
+
+@keyframes rzGlow {
+  from { transform:translate(0,0) scale(.8); }
+  to { transform:translate(70px,50px) scale(1.3); }
+}
+@keyframes rzFloat {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-18px) rotate(5deg); }
+}
+@keyframes rzEnter {
+  from { opacity:0;transform:translateY(25px) scale(.97); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+@keyframes rzPulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.13); }
+}
+@keyframes rzHeart {
+  0% { transform:translateY(0) scale(.5);opacity:0; }
+  20% { opacity:.8; }
+  100% { transform:translateY(-110vh) scale(1.5) rotate(25deg);opacity:0; }
+}
+#rz-premium .rz-particle {
+  position:fixed;
+  bottom:-40px;
+  pointer-events:none;
+  animation:rzHeart 9s linear forwards;
+  z-index:0;
+}
+#rz-premium .rz-shell {
+  width:min(760px,92%);
+  min-height:100vh;
+  margin:auto;
+  padding:35px 0 45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  z-index:2;
+}
+#rz-premium .rz-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+  gap:12px;
+}
+#rz-premium .rz-brand {
+  font-size:12px;
+  letter-spacing:2px;
+  color:#eeb9d5;
+}
+#rz-premium .rz-count {
+  font-size:12px;
+  color:#e8c8db;
+}
+#rz-premium .rz-progress {
+  height:4px;
+  border-radius:20px;
+  background:#ffffff19;
+  overflow:hidden;
+  margin-bottom:28px;
+}
+#rz-premium .rz-progress span {
+  display:block;
+  height:100%;
+  width:14%;
+  background:linear-gradient(90deg,#f5a6c9,#f8d9ad);
+  border-radius:20px;
+  transition:width .6s ease;
+}
+#rz-premium .rz-card {
+  position:relative;
+  padding:clamp(25px,6vw,55px);
+  border:1px solid #ffffff25;
+  border-radius:30px;
+  background:linear-gradient(145deg,#ffffff17,#ffffff08);
+  box-shadow:0 25px 90px #00000055,inset 0 1px #ffffff20;
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  text-align:center;
+  animation:rzEnter .7s ease both;
+}
+#rz-premium .rz-icon {
+  font-size:65px;
+  display:block;
+  margin:0 auto 20px;
+  filter:drop-shadow(0 10px 20px #f27eb866);
+  animation:rzFloat 4s ease-in-out infinite;
+}
+#rz-premium .rz-eyebrow {
+  color:#f1b6d2;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+#rz-premium h1 {
+  font-size:clamp(27px,6vw,45px);
+  line-height:1.6;
+  margin:0 0 18px;
+  font-weight:900;
+  background:linear-gradient(100deg,#fff,#ffc9df 55%,#f4d6aa);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+#rz-premium .rz-description {
+  color:#f4dfeb;
+  font-size:15px;
+  line-height:2.3;
+  font-weight:400;
+  max-width:560px;
+  margin:0 auto 25px;
+}
+#rz-premium .rz-highlight {
+  color:#ffd2e6;
+  font-weight:800;
+}
+#rz-premium .rz-actions {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+#rz-premium .rz-btn {
+  border:0;
+  border-radius:16px;
+  padding:14px 27px;
+  font-size:14px;
+  font-weight:800;
+  transition:transform .25s,box-shadow .25s,opacity .3s;
+}
+#rz-premium .rz-btn:hover {
+  transform:translateY(-4px);
+}
+#rz-premium .rz-primary {
+  color:#54213d;
+  background:linear-gradient(120deg,#ffe1ed,#f2b1d0 55%,#f7d8b0);
+  box-shadow:0 10px 30px #f3a5cc35;
+}
+#rz-premium .rz-secondary {
+  color:#fff;
+  background:#ffffff13;
+  border:1px solid #ffffff35;
+}
+#rz-premium .rz-small {
+  font-size:12px;
+  color:#dcb9cf;
+  margin-top:22px;
+  line-height:2;
+}
+#rz-premium .rz-options {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:25px 0;
+}
+#rz-premium .rz-option {
+  background:#ffffff0d;
+  border:1px solid #ffffff25;
+  color:#fff;
+  border-radius:16px;
+  padding:17px 10px;
+  font-size:13px;
+  transition:.25s;
+}
+#rz-premium .rz-option:hover,
+#rz-premium .rz-option.selected {
+  background:#f6b6d52b;
+  border-color:#f6b6d5;
+  transform:translateY(-3px);
+}
+#rz-premium .rz-note {
+  padding:17px;
+  border-radius:18px;
+  background:#ffffff0c;
+  border:1px solid #ffffff19;
+  color:#ffe0ef;
+  line-height:2.2;
+  font-size:14px;
+  margin:20px 0;
+}
+#rz-premium .rz-letter {
+  text-align:right;
+  background:linear-gradient(145deg,#fff5f8,#fce6ed);
+  color:#542d48;
+  padding:28px;
+  border-radius:20px;
+  line-height:2.6;
+  box-shadow:0 15px 40px #0003;
+  font-size:14px;
+}
+#rz-premium .rz-letter strong { color:#9b3d70; }
+#rz-premium .rz-stamp {
+  display:inline-block;
+  padding:8px 17px;
+  border:1px solid #d88cae;
+  color:#9b3d70;
+  border-radius:50px;
+  margin-top:18px;
+  font-weight:800;
+}
+#rz-premium .rz-footer {
+  text-align:center;
+  color:#cda8c2;
+  font-size:11px;
+  margin-top:25px;
+}
+#rz-premium .rz-no {
+  position:relative;
+}
+#rz-premium .rz-pamper {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:23px;
+}
+#rz-premium .rz-pamper button {
+  border:1px solid #ffffff2c;
+  color:#fff;
+  background:#ffffff10;
+  border-radius:17px;
+  padding:18px 10px;
+  font-size:13px;
+  line-height:1.8;
+  transition:.3s;
+}
+#rz-premium .rz-pamper button:hover {
+  transform:translateY(-5px) scale(1.02);
+  background:#f5b5d52b;
+}
+#rz-premium .rz-reply {
+  min-height:65px;
+  margin-top:20px;
+  padding:15px;
+  border-radius:16px;
+  color:#ffe2f0;
+  background:#ffffff0d;
+  line-height:2;
+}
+@media(max-width:520px) {
+  #rz-premium .rz-shell { padding:20px 0 30px; }
+  #rz-premium .rz-card { border-radius:23px; }
+  #rz-premium .rz-options,
+  #rz-premium .rz-pamper { grid-template-columns:1fr; }
+  #rz-premium .rz-icon { font-size:53px; }
+  #rz-premium .rz-btn { width:100%; }
+}
+</style>
+
+<div id="rz-premium">
+  <div class="rz-glow rz-g1"></div>
+  <div class="rz-glow rz-g2"></div>
+  <div class="rz-shell">
+    <div class="rz-top">
+      <div class="rz-brand">A LITTLE WORLD FOR ROOZHAN ♡</div>
+      <div class="rz-count" id="rz-count">01 / 07</div>
+    </div>
+    <div class="rz-progress"><span id="rz-bar"></span></div>
+    <main class="rz-card" id="rz-content" aria-live="polite"></main>
+    <div class="rz-footer">با عشق طراحی شده؛ فقط برای روژان ♡ از طرف امیررضا</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('rz-premium');
+  if (!root) return;
+
+  const content = document.getElementById('rz-content');
+  const count = document.getElementById('rz-count');
+  const bar = document.getElementById('rz-bar');
+
+  let page = 0;
+  let noClicks = 0;
+  let pamperCount = 0;
+  let selected = [];
+
+  const pages = [
+    {
+      icon:'💌',
+      eyebrow:'A SPECIAL MESSAGE FOR YOU',
+      title:'روژانِ قشنگم...',
+      text:'قبل از اینکه هر چیزی بگم، می‌خوام چند لحظه از دنیای شلوغ بیرون بیای و وارد یه دنیای کوچولو بشی؛ دنیایی که فقط برای تو ساخته شده...<br><span class="rz-highlight">چون تو برای من معمولی نیستی.</span>',
+      button:'وارد دنیای من شو ♡',
+      next:1
+    },
+    {
+      icon:'🥺',
+      eyebrow:'FROM THE BOTTOM OF MY HEART',
+      title:'یه چیزی هست که باید بهت بگم...',
+      text:'روژان جان، می‌دونم شاید ازم ناراحت باشی. شاید حرف یا رفتارم دلت رو شکسته باشه. نمی‌خوام ناراحتیت رو کوچیک جلوه بدم یا ازت بخوام زود فراموشش کنی.<br><br>فقط می‌خوام بدونی <span class="rz-highlight">احساس تو برای من مهمه</span> و واقعاً دلم می‌خواد جبران کنم.',
+      button:'حرفاتو می‌شنوم... ادامه بده',
+      next:2
+    },
+    {
+      icon:'💗',
+      eyebrow:'THE BIG QUESTION',
+      title:'یه فرصت کوچولو بهم می‌دی؟',
+      text:'دلم می‌خواد دوباره لبخندت رو ببینم؛ نه با حرف‌های قشنگِ خالی، بلکه با رفتارهایی که نشون بده چقدر برام عزیزی.',
+      question:true
+    },
+    {
+      icon:'🎀',
+      eyebrow:'THE ROOZHAN TREATMENT',
+      title:'اینجا نوبت ناز کشیدن توئه!',
+      text:'خانم روژان عزیز، لطفاً یکی از دکمه‌های زیر رو انتخاب کن. این بخش رسماً مخصوص ناز کردن شماست! 😌',
+      pamper:true
+    },
+    {
+      icon:'🌷',
+      eyebrow:'TELL ME WHAT YOUR HEART NEEDS',
+      title:'دوست داری چطور جبران کنم؟',
+      text:'نمی‌خوام حدس بزنم چی خوشحالت می‌کنه. دوست دارم خودت بهم بگی دلت چی می‌خواد.',
+      choices:true
+    },
+    {
+      icon:'🤍',
+      eyebrow:'PROMISES ARE MORE THAN WORDS',
+      title:'قول‌هایی که می‌خوام بهشون عمل کنم',
+      text:'قول نمی‌دم هیچ‌وقت اشتباه نکنم؛ اما می‌خوام یاد بگیرم بهتر گوش بدم، بیشتر درکت کنم و برای آرامشت تلاش کنم.',
+      promises:true
+    },
+    {
+      icon:'💌',
+      eyebrow:'OPEN WITH LOVE',
+      title:'یه نامه از امیررضا برای روژان',
+      text:'این چند خط رو با تمام احساسم بخون...',
+      letter:true
+    }
+  ];
+
+  function goTo(n) {
+    page = Math.max(0, Math.min(n, pages.length - 1));
+    render();
+  }
+
+  function render() {
+    const p = pages[page];
+    count.textContent = String(page + 1).padStart(2,'0') + ' / 07';
+    bar.style.width = ((page + 1) / pages.length * 100) + '%';
+
+    let html = `
+      <span class="rz-icon">${p.icon}</span>
+      <div class="rz-eyebrow">${p.eyebrow}</div>
+      <h1>${p.title}</h1>
+      <p class="rz-description">${p.text}</p>
+    `;
+
+    if (p.question) {
+      html += `
+        <div class="rz-actions" id="rz-question">
+          <button class="rz-btn rz-primary" data-action="yes">بله... بیا حرف بزنیم 💗</button>
+          <button class="rz-btn rz-secondary rz-no" id="rz-no" data-action="no">نه 🙈</button>
+        </div>
+        <div class="rz-small" id="rz-no-hint">این دکمه یکم شیطونه! 😄</div>
+      `;
+    }
+
+    if (p.pamper) {
+      html += `
+        <div class="rz-pamper">
+          <button data-action="pamper" data-message="تو از اون آدمایی هستی که حتی وقتی ناراحتی، باز هم برام عزیزی. ❤️">اول از همه بگو چقدر برام عزیزی 💕</button>
+          <button data-action="pamper" data-message="باشه خانم روژان! امروز نوبت شماست که ناز کنید و من با دقت گوش بدم. 🎀">امروز فقط ناز منو بکش 😌</button>
+          <button data-action="pamper" data-message="یه بغل مجازی گرم و طولانی، بدون هیچ عجله‌ای... 🫂">یه بغل محکم می‌خوام 🫂</button>
+          <button data-action="pamper" data-message="هر چقدر دلت بخواد حرف بزن؛ من می‌خوام بشنوم، نه اینکه وسط حرفت دفاع کنم. 🤍">بذار حرف دلمو بزنم 🤍</button>
+        </div>
+        <div class="rz-reply" id="rz-reply">منتظرم ببینم خانم روژان چی انتخاب می‌کنن... 🌸</div>
+        <div class="rz-actions">
+          <button class="rz-btn rz-primary" data-action="next" data-next="4">خب، بریم ادامه ماجرا ♡</button>
+        </div>
+      `;
+    }
+
+    if (p.choices) {
+      const opts = [
+        'بیشتر بهم توجه کن 💗',
+        'با دقت به حرفام گوش بده 👂',
+        'یه دلجویی واقعی می‌خوام 🌷',
+        'بیشتر برام وقت بذار 🕰️',
+        'یه سورپرایز کوچولو می‌خوام 🎁',
+        'فقط بغلم کن 🫂'
+      ];
+      html += '<div class="rz-options">' + opts.map((x,i) =>
+        `<button class="rz-option ${selected.includes(i)?'selected':''}" data-action="choice" data-index="${i}">${x}</button>`
+      ).join('') + '</div>';
+      html += `
+        <div class="rz-note" id="rz-selected">${selected.length ? 'انتخاب‌های قشنگت ثبت شد ♡' : 'هر کدوم رو دوست داری انتخاب کن؛ می‌تونی چند مورد رو انتخاب کنی.'}</div>
+        <div class="rz-actions"><button class="rz-btn rz-primary" data-action="next" data-next="5">متوجه شدم عزیز دلم ♡</button></div>
+      `;
+    }
+
+    if (p.promises) {
+      html += `
+        <div class="rz-note">۱. وقتی ناراحتی، به‌جای قضاوت کردن به حرفت گوش می‌دم.<br><br>
+        ۲. برای حل ناراحتیت عجله نمی‌کنم و به احساست احترام می‌ذارم.<br><br>
+        ۳. سعی می‌کنم محبت رو فقط با حرف نشون ندم؛ با رفتارم ثابتش کنم.<br><br>
+        ۴. اگر اشتباه کردم، مسئولیتش رو می‌پذیرم و برای جبران تلاش می‌کنم.</div>
+        <div class="rz-actions"><button class="rz-btn rz-primary" data-action="next" data-next="6">نامه‌ات رو باز کن 💌</button></div>
+      `;
+    }
+
+    if (p.letter) {
+      html += `
+        <div class="rz-letter">
+          <strong>روژانِ عزیزم...</strong><br><br>
+          می‌دونم شاید الان همه‌چیز مثل قبل نباشه و شاید هنوز ته دلت ناراحتی وجود داشته باشه.<br>
+          نمی‌خوام با چند جمله همه‌چیز رو درست‌شده فرض کنم. فقط می‌خوام بدونی بودنت، خنده‌هات و آرامشت برای من ارزشمنده.<br><br>
+          روژان، اگر جایی دلت رو شکستم، از ته قلبم متأسفم. دوست دارم بدونم چطور می‌تونم بهتر باشم و چه کاری از دستم برمیاد تا دوباره لبخند روی لبت بیاد.<br><br>
+          <strong>لازم نیست همین الان جواب همه‌چیز رو بدی. من به احساس و زمانت احترام می‌ذارم.</strong><br><br>
+          با کلی عشق و یک دنیا دلتنگی...<br>
+          <strong>امیررضا ❤️</strong>
+        </div>
+        <div class="rz-actions"><button class="rz-btn rz-primary" data-action="final">سورپرایز آخر رو ببین ✨</button></div>
+      `;
+    }
+
+    if (page === 0 || page === 1) {
+      html += `<div class="rz-actions"><button class="rz-btn rz-primary" data-action="next" data-next="${p.next}">${p.button}</button></div>`;
+    }
+
+    if (page === 6) {
+      // The final surprise is revealed after the letter button is clicked.
+    }
+
+    content.innerHTML = html;
+    content.style.animation = 'none';
+    void content.offsetWidth;
+    content.style.animation = 'rzEnter .7s ease both';
+  }
+
+  function finalSurprise() {
+    content.innerHTML = `
+      <span class="rz-icon">💖</span>
+      <div class="rz-eyebrow">MY FAVORITE PERSON</div>
+      <h1>روژانم، لبخندت قشنگ‌ترین اتفاق دنیاست</h1>
+      <p class="rz-description">
+        این صفحه شاید کوچیک باشه، اما احساسی که پشت ساختنش بوده کوچیک نیست.<br>
+        ممنونم که تا اینجا همراه من اومدی.<br><br>
+        <span class="rz-highlight">دوست دارم بیشتر از دیروز و کمتر از فردا...</span>
+      </p>
+      <div class="rz-note">هر وقت آماده بودی، دوست دارم با آرامش با هم حرف بزنیم. ❤️</div>
+      <div class="rz-actions">
+        <button class="rz-btn rz-primary" data-action="celebrate">یه عالمه قلب بفرست 💗</button>
+        <button class="rz-btn rz-secondary" data-action="restart">از اول ببینیم ↻</button>
+      </div>
+      <div class="rz-small">با عشق، امیررضا</div>
+    `;
+    for (let i=0;i<24;i++) createHeart();
+  }
+
+  function createHeart() {
+    const heart = document.createElement('span');
+    heart.className = 'rz-particle';
+    heart.textContent = ['💗','💕','💖','♡','✨'][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random()*100+'%';
+    heart.style.fontSize = (15+Math.random()*23)+'px';
+    heart.style.animationDuration = (6+Math.random()*6)+'s';
+    root.appendChild(heart);
+    setTimeout(()=>heart.remove(),12500);
+  }
+
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && Math.random() > .35) createHeart();
+  }, 1400);
+
+  root.addEventListener('click', function(e) {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+
+    const action = btn.dataset.action;
+
+    if (action === 'next') goTo(Number(btn.dataset.next));
+
+    if (action === 'yes') {
+      goTo(3);
+    }
+
+    if (action === 'no') {
+      noClicks++;
+      const hint = document.getElementById('rz-no-hint');
+      const noBtn = document.getElementById('rz-no');
+      if (noClicks >= 5) {
+        noBtn.remove();
+        hint.textContent = 'دکمه نه خسته شد و رفت استراحت کنه! 😂 البته هر وقت خواستی می‌تونی صفحه رو ببندی و بعداً برگردی.';
+      } else {
+        const scale = Math.max(.25, 1 - noClicks*.16);
+        noBtn.style.transform = `scale(${scale}) translate(${(Math.random()*70-35)}px,${(Math.random()*35-17)}px) rotate(${Math.random()*20-10}deg)`;
+        hint.textContent = ['اوه! دوباره؟ 🙈','نه گفتن امروز خیلی شیطونه! 😅','دکمه داره کوچولو می‌شه! 😂','فکر کنم داره فرار می‌کنه! 🏃'][noClicks-1];
+      }
+    }
+
+    if (action === 'pamper') {
+      const reply = document.getElementById('rz-reply');
+      reply.textContent = btn.dataset.message;
+      reply.style.animation = 'none';
+      void reply.offsetWidth;
+      reply.style.animation = 'rzEnter .4s ease both';
+      pamperCount++;
+    }
+
+    if (action === 'choice') {
+      const index = Number(btn.dataset.index);
+      selected = selected.includes(index)
+        ? selected.filter(x=>x!==index)
+        : [...selected,index];
+      render();
+    }
+
+    if (action === 'final') finalSurprise();
+
+    if (action === 'celebrate') {
+      for (let i=0;i<35;i++) createHeart();
+    }
+
+    if (action === 'restart') {
+      noClicks = 0;
+      selected = [];
+      goTo(0);
+    }
+  });
+
+  render();
+})();
+</script>
+<!-- END ROOZHAN LOVE EXPERIENCE -->
+
 </body>
 </html>

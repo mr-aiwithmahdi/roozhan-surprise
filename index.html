@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f6">
+  <title>یک نامه برای روژان | از طرف امیر رضا</title>
+  <meta name="description" content="یک سورپرایز کوچک و عاشقانه، مخصوص روژان">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --rose-50: #fff7fa;
+      --rose-100: #ffedf4;
+      --rose-200: #fbd8e7;
+      --rose-300: #f5b5d0;
+      --rose-500: #e86b9e;
+      --rose-600: #d94d88;
+      --rose-700: #ad356b;
+      --plum: #633d59;
+      --muted: #98778e;
+      --cream: #fffaf7;
+      --line: rgba(195, 115, 153, .18);
+      --shadow: 0 28px 80px rgba(153, 72, 112, .14);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --font: "Vazirmatn", Tahoma, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--plum);
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(255,255,255,.95), transparent 28%),
+        radial-gradient(ellipse at 88% 18%, rgba(241,204,226,.65), transparent 30%),
+        radial-gradient(ellipse at 50% 100%, rgba(222,207,249,.42), transparent 42%),
+        linear-gradient(135deg, #fff4f8 0%, #fff8f6 48%, #f8f2ff 100%);
+    }
+
+    button, input, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .ambient {
+      position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(2px); opacity: .48;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .orb.one { width: 260px; height: 260px; top: -90px; left: -80px; background: #ffd2e4; }
+    .orb.two { width: 220px; height: 220px; right: -85px; top: 38%; background: #e1d4ff; animation-delay: -4s; }
+    .orb.three { width: 180px; height: 180px; left: 12%; bottom: -100px; background: #ffe0d3; animation-delay: -7s; }
+    @keyframes drift { to { transform: translate3d(20px,-22px,0) scale(1.08); } }
+
+    .floaties { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .floaty {
+      position: absolute; bottom: -40px; color: rgba(218, 91, 145, .35);
+      animation: float-up linear infinite; user-select: none;
+    }
+    @keyframes float-up {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      12% { opacity: .7; }
+      85% { opacity: .45; }
+      100% { transform: translateY(-115vh) rotate(28deg); opacity: 0; }
+    }
+
+    .page {
+      position: relative; z-index: 2; width: min(100% - 30px, 720px);
+      margin: 0 auto; padding: 26px 0 42px;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; margin: 0 5px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border-radius: 13px; color: white; font-size: 19px;
+      background: linear-gradient(145deg, #f49abe, #cf4e8d);
+      box-shadow: 0 8px 18px rgba(217,77,136,.24);
+    }
+    .brand-name { font-size: 13px; font-weight: 900; letter-spacing: .3px; color: #9c4a73; }
+    .brand-sub { display: block; font-size: 10px; font-weight: 500; color: #b78ba2; margin-top: 1px; }
+    .top-tag {
+      border: 1px solid rgba(218,112,159,.2); background: rgba(255,255,255,.55);
+      color: #a85a80; border-radius: 999px; padding: 7px 12px; font-size: 11px;
+      box-shadow: 0 5px 15px rgba(150,80,115,.05);
+      white-space: nowrap;
+    }
+
+    .shell {
+      position: relative; overflow: hidden; border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,255,255,.95);
+      background: rgba(255,255,255,.76); backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .shell::before {
+      content: ""; position: absolute; width: 250px; height: 250px; border-radius: 50%;
+      left: -145px; top: -145px; background: radial-gradient(circle, rgba(255,214,231,.55), transparent 70%);
+      pointer-events: none;
+    }
+    .shell-inner { position: relative; padding: clamp(22px, 5vw, 42px); }
+    .screen { display: none; animation: appear .48s cubic-bezier(.2,.8,.2,1) both; }
+    .screen.active { display: block; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px; color: #b45b84;
+      background: #fff0f6; border: 1px solid #f8d8e6; border-radius: 999px;
+      padding: 7px 12px; font-size: 11px; font-weight: 700;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: #e36a9c; box-shadow: 0 0 0 4px #fce0eb; }
+    h1, h2, p { margin-top: 0; }
+    h1 {
+      color: #973d6d; font-size: clamp(27px, 6vw, 42px); line-height: 1.5;
+      margin: 15px 0 10px; font-weight: 900; letter-spacing: -.7px;
+    }
+    h2 { color: #99436f; font-size: clamp(22px, 4.7vw, 29px); line-height: 1.65; margin: 12px 0 8px; }
+    .lead { color: #85657b; line-height: 2.15; font-size: 14px; max-width: 500px; margin: 0 auto 20px; }
+    .microcopy { font-size: 11px; color: #b18ca1; line-height: 1.9; }
+
+    .hero-art {
+      width: min(100%, 390px); height: 220px; margin: 12px auto 15px;
+      display: grid; place-items: center; position: relative; perspective: 700px;
+    }
+    .halo {
+      position: absolute; width: 190px; height: 190px; border-radius: 50%;
+      background: radial-gradient(circle, #ffe2ee 0%, #ffedf4 52%, rgba(255,237,244,0) 72%);
+      filter: blur(2px); animation: halo-pulse 3s ease-in-out infinite;
+    }
+    @keyframes halo-pulse { 50% { transform: scale(1.12); opacity: .78; } }
+    .big-heart {
+      position: relative; z-index: 2; font-size: 112px; line-height: 1;
+      filter: drop-shadow(0 18px 14px rgba(196,70,126,.23));
+      transform: rotate(-8deg); animation: heart-float 3s ease-in-out infinite;
+    }
+    @keyframes heart-float { 50% { transform: translateY(-10px) rotate(5deg) scale(1.04); } }
+    .spark {
+      position: absolute; z-index: 3; color: #e7a5c4; font-size: 25px;
+      animation: twinkle 2.2s ease-in-out infinite;
+    }
+    .spark.a { top: 28px; left: 19%; }
+    .spark.b { top: 58px; right: 17%; animation-delay: -.8s; }
+    .spark.c { bottom: 22px; left: 27%; animation-delay: -1.3s; }
+    @keyframes twinkle { 50% { opacity: .35; transform: scale(.7) rotate(35deg); } }
+
+    .button {
+      width: 100%; min-height: 51px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 9px; border: 0; border-radius: 16px; padding: 13px 18px; cursor: pointer;
+      font-size: 14px; font-weight: 800; transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .button:active { transform: translateY(1px) scale(.985); }
+    .button:focus-visible, .option:focus-visible, .text-link:focus-visible {
+      outline: 3px solid rgba(211,78,135,.38); outline-offset: 3px;
+    }
+    .primary {
+      color: white; background: linear-gradient(135deg, #ef8bb4 0%, #d64d8d 100%);
+      box-shadow: 0 11px 22px rgba(211,77,137,.23), inset 0 1px 0 rgba(255,255,255,.38);
+    }
+    .primary:hover { filter: brightness(1.035); box-shadow: 0 14px 26px rgba(211,77,137,.29); transform: translateY(-2px); }
+    .soft {
+      color: #a44c78; background: linear-gradient(135deg, #fff7fa, #ffedf4);
+      border: 1px solid #f3d4e2; box-shadow: 0 6px 15px rgba(173,91,129,.06);
+    }
+    .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 16px; }
+    .text-link {
+      border: 0; background: transparent; color: #ad7894; font: 600 12px var(--font);
+      cursor: pointer; padding: 10px; margin-top: 6px;
+    }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, #efd5e1, transparent); margin: 24px 0 17px; }
+    .progress-wrap { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .progress-label { color: #a77a93; font-size: 11px; font-weight: 700; }
+    .progress-track { flex: 1; height: 6px; background: #f6e2eb; overflow: hidden; border-radius: 99px; }
+    .progress-value { height: 100%; width: 20%; border-radius: inherit; background: linear-gradient(90deg, #f5a6c5, #d74f8d); transition: width .4s ease; }
+    .step-dots { display: flex; justify-content: center; gap: 7px; margin: 17px 0 0; }
+    .step-dot { width: 6px; height: 6px; border-radius: 99px; background: #f0d7e3; transition: all .3s ease; }
+    .step-dot.active { width: 22px; background: #dc669a; }
+
+    .question-card {
+      background: linear-gradient(145deg, rgba(255,246,250,.95), rgba(255,255,255,.85));
+      border: 1px solid #f4dce7; border-radius: 21px; padding: 17px; margin: 18px 0;
+    }
+    .question-title { font-weight: 800; color: #8d496d; font-size: 14px; margin-bottom: 6px; }
+    .question-hint { color: #a98298; font-size: 11px; line-height: 1.9; }
+    .options { display: grid; gap: 10px; margin: 18px 0; }
+    .option {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: right;
+      border: 1px solid #f0d4e1; border-radius: 16px; padding: 13px 14px;
+      color: #80546d; background: rgba(255,249,252,.9); cursor: pointer;
+      transition: .2s ease; font-size: 13px; font-weight: 600;
+    }
+    .option:hover { border-color: #e9a1c0; transform: translateY(-1px); }
+    .option.selected { border-color: #dc6c9e; background: #fff0f6; box-shadow: inset 0 0 0 1px #dc6c9e, 0 6px 16px rgba(204,93,143,.09); }
+    .option-icon {
+      flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center;
+      background: white; border-radius: 12px; font-size: 18px; box-shadow: 0 4px 10px rgba(164,81,120,.07);
+    }
+    .option-check { margin-right: auto; color: #d4518c; font-size: 16px; opacity: 0; }
+    .option.selected .option-check { opacity: 1; }
+
+    .field-label { display: block; color: #925b79; font-size: 12px; font-weight: 800; margin: 16px 0 7px; text-align: right; }
+    .field {
+      display: block; resize: vertical; width: 100%; min-height: 82px; border: 1px solid #f0d6e2;
+      background: #fffafd; color: #71465f; border-radius: 15px; padding: 12px 14px;
+      font: 500 13px/2 var(--font); outline: none; transition: border .2s, box-shadow .2s;
+    }
+    .field:focus { border-color: #df82ac; box-shadow: 0 0 0 4px rgba(223,130,172,.12); }
+    .field::placeholder { color: #c19aad; }
+
+    .promise-list { display: grid; gap: 10px; margin: 18px 0; text-align: right; }
+    .promise {
+      display: flex; align-items: flex-start; gap: 10px; border: 1px solid #f1d8e4;
+      border-radius: 15px; padding: 12px; background: #fffafd; cursor: pointer;
+      color: #80546d; font-size: 12px; line-height: 1.9;
+    }
+    .promise input { accent-color: #d94f8c; width: 17px; height: 17px; margin-top: 3px; }
+    .promise strong { display: block; color: #93506f; font-size: 13px; }
+
+    .letter-wrap { margin: 18px 0; perspective: 900px; }
+    .envelope {
+      position: relative; height: 170px; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(145deg, #f8b8d1, #e879a8);
+      box-shadow: 0 15px 30px rgba(192,75,126,.18); cursor: pointer; border: 1px solid #f7c7dc;
+    }
+    .envelope::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(34deg, transparent 49.5%, rgba(255,255,255,.4) 50%, transparent 50.7%),
+                  linear-gradient(-34deg, transparent 49.5%, rgba(255,255,255,.35) 50%, transparent 50.7%);
+    }
+    .envelope-flap {
+      position: absolute; top: -1px; left: 0; right: 0; height: 94px;
+      background: linear-gradient(145deg, #ffd8e7, #f39fc0);
+      clip-path: polygon(0 0,100% 0,50% 100%); transform-origin: top; transition: transform .75s cubic-bezier(.2,.8,.2,1);
+      z-index: 3; filter: drop-shadow(0 5px 3px rgba(150,54,102,.08));
+    }
+    .envelope-letter {
+      position: absolute; left: 9%; right: 9%; top: 27px; height: 128px; border-radius: 12px;
+      display: grid; place-items: center; background: #fffaf8; color: #b3467a;
+      font-weight: 900; font-size: 14px; box-shadow: 0 4px 15px rgba(120,50,80,.11);
+      transition: transform .75s cubic-bezier(.2,.8,.2,1); z-index: 2;
+    }
+    .seal {
+      position: absolute; z-index: 4; left: 50%; top: 68px; transform: translateX(-50%);
+      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      background: linear-gradient(145deg, #fff1f6, #fbd0e1); color: #ce4c88;
+      box-shadow: 0 5px 12px rgba(142,44,91,.16); transition: opacity .3s ease;
+    }
+    .envelope.open .envelope-flap { transform: rotateX(180deg); }
+    .envelope.open .envelope-letter { transform: translateY(-48px); }
+    .envelope.open .seal { opacity: 0; }
+    .letter-paper {
+      background: linear-gradient(160deg, #fffdfa, #fff6f9);
+      border: 1px solid #f3dbe6; border-radius: 19px; padding: 20px;
+      text-align: right; line-height: 2.25; color: #755267; font-size: 13px;
+      box-shadow: 0 10px 24px rgba(165,87,126,.08); white-space: pre-line;
+      animation: appear .5s ease both;
+    }
+    .letter-paper .salutation { color: #a23c70; font-size: 16px; font-weight: 900; margin-bottom: 10px; }
+    .signature {
+      text-align: center; color: #c04781; font-size: 17px; font-weight: 900;
+      margin-top: 17px; padding-top: 15px; border-top: 1px dashed #e9bed2;
+    }
+    .final-surprise {
+      margin-top: 18px; padding: 20px; text-align: center; border-radius: 20px;
+      background: radial-gradient(circle at 50% 0%, #fff 0%, #fff0f6 60%, #fae7f2 100%);
+      border: 1px solid #f4d6e4; animation: appear .5s ease both;
+    }
+    .hug { font-size: 66px; filter: drop-shadow(0 8px 10px rgba(180,75,125,.18)); animation: hug 1.8s ease-in-out infinite; }
+    @keyframes hug { 50% { transform: scale(1.08) rotate(-4deg); } }
+    .footer-note { text-align: center; color: #b18ba1; font-size: 10px; margin: 14px 0 0; }
+
+    @media (max-width: 520px) {
+      .page { width: min(100% - 20px, 720px); padding-top: 14px; }
+      .topbar { margin-bottom: 11px; }
+      .shell { border-radius: 25px; }
+      .shell-inner { padding: 23px 18px 20px; }
+      .hero-art { height: 190px; }
+      .big-heart { font-size: 98px; }
+      .button-row { grid-template-columns: 1fr; }
+      .top-tag { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+  </div>
+  <div class="floaties" id="floaties" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">♡</div>
+        <div><span class="brand-name">A LITTLE LOVE NOTE</span><span class="brand-sub">یک سورپرایز کوچک برای روژان</span></div>
+      </div>
+      <span class="top-tag">خصوصی و مخصوص تو ✦</span>
+    </header>
+
+    <section class="shell" aria-live="polite">
+      <div class="shell-inner">
+        <!-- 1. Welcome -->
+        <section class="screen active" data-screen="0">
+          <div style="text-align:center">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> یک پیام محرمانه برای یک نفر خاص</span>
+            <div class="hero-art" aria-hidden="true">
+              <div class="halo"></div><span class="spark a">✦</span><span class="spark b">✧</span>
+              <span class="big-heart">💗</span><span class="spark c">♡</span>
+            </div>
+            <h1>سلام خانم روژان!</h1>
+            <p class="lead">یه نفر هست که دلش می‌خواد چند دقیقه از وقتت رو بهش بدی؛ نه برای بحث کردن، فقط برای اینکه حرف دلش رو بهت بگه. 💌</p>
+            <button class="button primary" onclick="goTo(1)">ببینم چه خبره؟ <span>←</span></button>
+            <p class="microcopy" style="margin:14px 0 0">این صفحه با کلی عشق، فقط برای تو آماده شده.</p>
+          </div>
+        </section>
+
+        <!-- 2. Reconciliation question -->
+        <section class="screen" data-screen="1">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> مرحله اول · یک سؤال مهم</span>
+          <div class="hero-art" style="height:150px" aria-hidden="true">
+            <div class="halo" style="width:145px;height:145px"></div><span class="big-heart" style="font-size:83px">🥺</span>
+            <span class="spark a">♡</span><span class="spark b">✦</span>
+          </div>
+          <h2 style="text-align:center">روژان جان، یه فرصت می‌دی؟</h2>
+          <p class="lead" style="text-align:center">حاضری با هم حرف بزنیم و ببینیم چطور می‌تونیم دلخوری رو برطرف کنیم؟ لازم نیست همین الان همه‌چیز حل بشه.</p>
+          <div class="button-row">
+            <button class="button primary" onclick="goTo(2)">آره، حرف بزنیم 💗</button>
+            <button class="button soft" id="notYetBtn" onclick="notYet()">هنوز نه 🙈</button>
+          </div>
+          <p class="microcopy" id="notYetMessage" style="text-align:center;min-height:22px;margin:12px 0 0">هر جوابی بدی، برام محترمه.</p>
+          <div style="text-align:center"><button class="text-link" onclick="goTo(0)">برگشت به اول</button></div>
+        </section>
+
+        <!-- 3. What would help -->
+        <section class="screen" data-screen="2">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> مرحله دوم · این بار گوش می‌دم</span>
+          <h2>چی می‌تونه حالت رو بهتر کنه؟</h2>
+          <p class="lead" style="margin-bottom:8px">یکی از گزینه‌ها رو انتخاب کن؛ یا با کلمات خودت بهم بگو چه چیزی ازم می‌خوای.</p>
+          <div class="options" id="helpOptions">
+            <button class="option" type="button" onclick="selectOption(this,'با حوصله به حرفام گوش بده 💗')"><span class="option-icon">💗</span><span>با حوصله به حرفام گوش بده</span><span class="option-check">✓</span></button>
+            <button class="option" type="button" onclick="selectOption(this,'بیشتر نازم رو بکش 🥹')"><span class="option-icon">🥹</span><span>بیشتر نازم رو بکش</span><span class="option-check">✓</span></button>
+            <button class="option" type="button" onclick="selectOption(this,'یه بغل محکم طلبکارم 🤗')"><span class="option-icon">🤗</span><span>یه بغل محکم طلبکارم</span><span class="option-check">✓</span></button>
+            <button class="option" type="button" onclick="selectOption(this,'با یه سورپرایز قشنگ خوشحالم کن 🎁')"><span class="option-icon">🎁</span><span>با یه سورپرایز قشنگ خوشحالم کن</span><span class="option-check">✓</span></button>
+            <button class="option" type="button" onclick="selectOption(this,'خودت باید بفهمی چی ناراحتم کرده 😌')"><span class="option-icon">🌷</span><span>خودت باید بفهمی چی ناراحتم کرده</span><span class="option-check">✓</span></button>
+          </div>
+          <label class="field-label" for="customWish">یا هر چیزی که خودت دوست داری بگی...</label>
+          <textarea class="field" id="customWish" placeholder="مثلاً دوست دارم اول دلیل ناراحتیم رو بفهمی..." maxlength="500"></textarea>
+          <button class="button primary" style="margin-top:17px" onclick="saveWish()">ثبت حرفم و ادامه 💌</button>
+          <div style="text-align:center"><button class="text-link" onclick="goTo(1)">مرحله قبل</button></div>
+        </section>
+
+        <!-- 4. Commitment -->
+        <section class="screen" data-screen="3">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> مرحله سوم · قول‌های واقعی</span>
+          <div class="hero-art" style="height:125px" aria-hidden="true">
+            <div class="halo" style="width:125px;height:125px"></div><span class="big-heart" style="font-size:75px">🌷</span>
+            <span class="spark a">✧</span><span class="spark b">♡</span>
+          </div>
+          <h2 style="text-align:center">منم چندتا قول دارم...</h2>
+          <p class="lead" style="text-align:center;margin-bottom:12px">قول‌هایی که فقط وقتی ارزش دارن که توی رفتارم نشونشون بدم.</p>
+          <div class="question-card" id="wishSummary">
+            <div class="question-title">چیزی که روژان ازم خواست 💗</div>
+            <div class="question-hint" id="wishOutput">هنوز درخواستی ثبت نشده.</div>
+          </div>
+          <div class="promise-list">
+            <label class="promise"><input type="checkbox" checked><span><strong>با دقت گوش بدم</strong>حرفت رو قطع نکنم و قبل از جواب دادن، سعی کنم درکت کنم.</span></label>
+            <label class="promise"><input type="checkbox" checked><span><strong>احساست رو جدی بگیرم</strong>به جای توجیه کردن، بفهمم کجای رفتارم ناراحتت کرده.</span></label>
+            <label class="promise"><input type="checkbox"><span><strong>برای جبران تلاش کنم</strong>فقط عذرخواهی نکنم؛ برای بهتر شدنش قدم بردارم.</span></label>
+          </div>
+          <div class="question-card">
+            <div class="question-title">یه چیز رو یادت نره روژان...</div>
+            <div class="question-hint">قرار نیست برای خوشحال کردن من، ناراحتیت رو پنهون کنی. دوست دارم صادقانه بهم بگی چه حسی داری.</div>
+          </div>
+          <button class="button primary" onclick="goTo(4)">حالا نامه‌ات رو باز کن 💌</button>
+          <div style="text-align:center"><button class="text-link" onclick="goTo(2)">مرحله قبل</button></div>
+        </section>
+
+        <!-- 5. Letter -->
+        <section class="screen" data-screen="4">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> مرحله آخر · فقط برای تو</span>
+          <h2 style="text-align:center">یه نامه از ته دلم...</h2>
+          <p class="lead" style="text-align:center">روی پاکت بزن تا نامه‌ات باز بشه.</p>
+          <div class="letter-wrap">
+            <button class="envelope" id="envelope" type="button" onclick="openLetter()" aria-label="باز کردن پاکت نامه">
+              <span class="envelope-letter">برای روژان، با عشق ♡</span>
+              <span class="envelope-flap"></span>
+              <span class="seal">♥</span>
+            </button>
+          </div>
+          <div class="letter-paper" id="letterPaper" hidden>
+            <div class="salutation">روژانِ قشنگم... ❤️</div>
+            می‌دونم شاید ازم ناراحتی و باعث ناراحتیت شدم؛ ولی دلم نمی‌خواد ناراحت بمونی.
+
+            فقط کافیه بهم بگی چیکار کنم که ببخشیم و ناراحت نباشی. آخه دوست ندارم روژانم ناراحت بمونه.
+
+            نمی‌خوام مجبور باشی زود ببخشی یا ناراحتیت رو نادیده بگیری. فقط می‌خوام بدونی برام مهمی، دوستت دارم و حاضرم به حرفات گوش بدم و برای بهتر شدن همه‌چیز تلاش کنم.
+
+            امیدوارم دوباره لبخندت رو ببینم؛ هر وقت خودت آماده بودی. 💗
+            <div class="signature">با کلی عشق، از طرف امیر رضا ❤️</div>
+          </div>
+          <div id="lastSurprise" class="final-surprise" hidden>
+            <div class="hug">🧸💗</div>
+            <h2 style="margin:5px 0">یه بغل محکم برای تو!</h2>
+            <p class="lead" style="margin:0 auto 10px">روژانم، دلم می‌خواد دوباره با هم بخندیم؛ اما بیشتر از هر چیزی می‌خوام حالت خوب باشه. من اینجام که بشنوم و بهتر عمل کنم.</p>
+            <div class="eyebrow">پایان مأموریت؛ شروع یک گفت‌وگوی قشنگ‌تر ✨</div>
+          </div>
+          <button class="button primary" id="surpriseBtn" style="margin-top:17px" onclick="showSurprise()" hidden>یه سورپرایز دیگه هم هست 🎁</button>
+          <div style="text-align:center"><button class="text-link" onclick="goTo(3)">مرحله قبل</button></div>
+        </section>
+
+        <div class="divider"></div>
+        <div class="progress-wrap">
+          <span class="progress-label" id="progressLabel">شروع یک سورپرایز</span>
+          <div class="progress-track"><div class="progress-value" id="progressValue"></div></div>
+          <span class="progress-label" id="progressCount">۱ / ۵</span>
+        </div>
+        <div class="step-dots" id="stepDots" aria-hidden="true">
+          <span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span>
+        </div>
+      </div>
+    </section>
+    <p class="footer-note">ساخته‌شده با عشق، برای روژان ♡</p>
+  </main>
+
+  <script>
+    const screens = [...document.querySelectorAll('.screen')];
+    const progressValue = document.getElementById('progressValue');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressCount = document.getElementById('progressCount');
+    const dots = [...document.querySelectorAll('.step-dot')];
+    const labels = ['شروع یک سورپرایز', 'یک سؤال مهم', 'حرف دل تو', 'قول‌های من', 'نامه مخصوص تو'];
+    let current = 0;
+    let selectedWish = '';
+    let notYetCount = 0;
+    let letterOpened = false;
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(4, index));
+      screens.forEach((screen, i) => screen.classList.toggle('active', i === current));
+      progressValue.style.width = `${(current + 1) * 20}%`;
+      progressLabel.textContent = labels[current];
+      progressCount.textContent = `${['۱','۲','۳','۴','۵'][current]} / ۵`;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function notYet() {
+      notYetCount++;
+      const button = document.getElementById('notYetBtn');
+      const messages = [
+        'اشکالی نداره؛ عجله‌ای نیست. هر وقت آماده بودی. 🌷',
+        'می‌فهمم. فقط بدون که دوست دارم حرف‌هات رو بشنوم. 💗',
+        'به احساست احترام می‌ذارم روژان جان. من اینجام. 🥺',
+        'هر وقت خودت خواستی، می‌تونیم ادامه بدیم. ❤️'
+      ];
+      document.getElementById('notYetMessage').textContent = messages[Math.min(notYetCount - 1, 3)];
+      button.style.transform = `scale(${Math.max(.82, 1 - notYetCount * .045)})`;
+      button.style.transformOrigin = 'center';
+    }
+
+    function selectOption(button, value) {
+      document.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
+      button.classList.add('selected');
+      selectedWish = value;
+      document.getElementById('customWish').value = '';
+    }
+
+    function saveWish() {
+      const custom = document.getElementById('customWish').value.trim();
+      if (custom) selectedWish = custom;
+      if (!selectedWish) {
+        const box = document.getElementById('helpOptions');
+        box.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 250 });
+        return;
+      }
+      document.getElementById('wishOutput').textContent = selectedWish;
+      goTo(3);
+    }
+
+    function openLetter() {
+      if (letterOpened) return;
+      letterOpened = true;
+      document.getElementById('envelope').classList.add('open');
+      window.setTimeout(() => {
+        document.getElementById('letterPaper').hidden = false;
+        document.getElementById('surpriseBtn').hidden = false;
+      }, 520);
+    }
+
+    function showSurprise() {
+      document.getElementById('lastSurprise').hidden = false;
+      document.getElementById('surpriseBtn').hidden = true;
+      document.getElementById('lastSurprise').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      burstHearts();
+    }
+
+    function burstHearts() {
+      const layer = document.getElementById('floaties');
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floaty';
+        heart.textContent = ['♥','♡','✦'][i % 3];
+        heart.style.left = `${8 + Math.random() * 84}%`;
+        heart.style.fontSize = `${14 + Math.random() * 16}px`;
+        heart.style.animationDuration = `${3 + Math.random() * 2}s`;
+        heart.style.animationDelay = `${Math.random() * .5}s`;
+        layer.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+
+    // Decorative ambient hearts; no external image assets required.
+    const floaties = document.getElementById('floaties');
+    for (let i = 0; i < 13; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'floaty';
+      heart.textContent = ['♡','✧','♥'][i % 3];
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${12 + Math.random() * 17}px`;
+      heart.style.animationDuration = `${12 + Math.random() * 15}s`;
+      heart.style.animationDelay = `${-Math.random() * 22}s`;
+      floaties.appendChild(heart);
+    }
+  </script>
+</body>
+</html>

@@ -1675,5 +1675,237 @@
   }
 })();
 </script>
+
+<script>
+(function () {
+  if (window.__rzFinalStageInstalled) return;
+  window.__rzFinalStageInstalled = true;
+
+  const root = document.getElementById('rz-premium');
+  const content = document.getElementById('rz-content');
+  const count = document.getElementById('rz-count');
+  const bar = document.getElementById('rz-bar');
+
+  if (!root || !content) {
+    console.error('بخش اصلی تجربه روژان پیدا نشد.');
+    return;
+  }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #rz-premium .rz-last-entry {
+      margin-top:25px;
+      padding-top:20px;
+      border-top:1px solid #ffffff25;
+    }
+    #rz-premium .rz-last-entry button,
+    #rz-premium .rz-final-action {
+      width:100%;
+      padding:15px;
+      margin-top:12px;
+      border:1px solid #ffffff35;
+      border-radius:15px;
+      font-family:inherit;
+      font-size:14px;
+      font-weight:800;
+      cursor:pointer;
+      color:#54213d;
+      background:linear-gradient(120deg,#ffe1ed,#f2b1d0,#f7d8b0);
+    }
+    #rz-premium .rz-final-action.secondary {
+      color:#fff;
+      background:#ffffff13;
+      border:1px solid #ffffff35;
+    }
+    #rz-premium .rz-final-message {
+      margin-top:20px;
+      padding:20px;
+      border-radius:18px;
+      background:#ffffff12;
+      border:1px solid #ffffff25;
+      color:#ffe2ef;
+      line-height:2.4;
+      text-align:right;
+      white-space:pre-line;
+      font-size:14px;
+    }
+    #rz-premium .rz-final-sign {
+      color:#f4c6dc;
+      font-weight:800;
+      font-size:17px;
+      margin-top:22px;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const answers = {
+    yes: {
+      icon: '💗',
+      title: 'روژانم، ممنون که بهم فرصت دادی...',
+      text: `نمی‌دونی این فرصتی که بهم دادی چقدر برام ارزش داره.
+
+نمی‌خوام فقط با چند جمله قشنگ همه‌چیز رو درست‌شده نشون بدم. دوست دارم با رفتارم ثابت کنم که حرف‌هات و احساساتت برام مهمه.
+
+می‌خوام دوباره با هم حرف بزنیم؛ این بار با آرامش بیشتر، با دقت بیشتر و با درک بهتر از احساسات همدیگه.
+
+قرار نیست همه‌چیز یک‌شبه درست بشه؛ اما من برای بهتر شدنش تلاش می‌کنم.
+
+مشتاقم دوباره باهات حرف بزنم.`,
+      note: 'این شروع یک گفت‌وگوی تازه است؛ ممنون که بهم فرصت دادی.'
+    },
+    think: {
+      icon: '🌙',
+      title: 'باشه روژان جان، بهت زمان می‌دم.',
+      text: `می‌دونم شاید هنوز برای تصمیم گرفتن آماده نباشی.
+
+نمی‌خوام عجله کنی یا تحت فشارت بذارم. دوست دارم هر وقت خودت آماده بودی، با آرامش با هم حرف بزنیم.
+
+احساس و آرامشت برام مهمه و به زمانی که نیاز داری احترام می‌ذارم.`,
+      note: 'هر وقت آماده بودی، من برای شنیدن حرف‌هات آماده‌ام.'
+    },
+    no: {
+      icon: '🕊️',
+      title: 'ممنون که صادقانه گفتی، روژان.',
+      text: `شاید این جوابی نباشه که دلم می‌خواست، اما احساس و تصمیم تو برام محترمه.
+
+نمی‌خوام مجبورت کنم چیزی رو بپذیری که هنوز آمادگی‌ش رو نداری.
+
+ممنونم که تا اینجا وقت گذاشتی و حرف‌هام رو خوندی. امیدوارم دلت همیشه آروم باشه.`,
+      note: 'به احساست احترام می‌ذارم و برات روزهای قشنگ آرزو می‌کنم.'
+    }
+  };
+
+  function updateProgress() {
+    if (count) count.textContent = '08 / 08';
+    if (bar) bar.style.width = '100%';
+  }
+
+  function showQuestion() {
+    updateProgress();
+
+    content.innerHTML = `
+      <span class="rz-icon">💌</span>
+      <div class="rz-eyebrow">ONE LAST QUESTION</div>
+      <h1>روژان جان، یه درخواست آخر...</h1>
+      <p class="rz-description">
+        حالا که تا اینجا همراه من اومدی، می‌خوام یه سؤال رو از ته دلم ازت بپرسم.
+        <br><br>
+        می‌شه بهم یه فرصت بدی؟
+        <br><br>
+        فرصتی برای اینکه دوباره با هم حرف بزنیم، دلخوری‌هات رو بشنوم و با رفتارم نشون بدم چقدر برام مهمی.
+        <br><br>
+        نمی‌خوام فقط قول بدم؛ می‌خوام برای جبران تلاش کنم، البته فقط اگر خودت هم بخوای.
+      </p>
+
+      <div class="rz-actions" style="display:grid;grid-template-columns:1fr;gap:12px">
+        <button class="rz-final-action" data-rz-answer="yes">
+          🤍 باشه، بهت فرصت می‌دم
+        </button>
+        <button class="rz-final-action secondary" data-rz-answer="think">
+          🌙 می‌خوام بیشتر فکر کنم
+        </button>
+        <button class="rz-final-action secondary" data-rz-answer="no">
+          🕊️ فعلاً آمادگی ندارم
+        </button>
+      </div>
+
+      <div class="rz-small">
+        هر جوابی بدی، برام محترمه. ❤️
+      </div>
+    `;
+  }
+
+  function showAnswer(key) {
+    const data = answers[key];
+    if (!data) return;
+
+    updateProgress();
+
+    content.innerHTML = `
+      <span class="rz-icon">${data.icon}</span>
+      <div class="rz-eyebrow">YOUR ANSWER MATTERS</div>
+      <h1>${data.title}</h1>
+
+      <div class="rz-final-message">${data.text}</div>
+
+      <div class="rz-note" style="margin-top:18px">
+        ${data.note}
+      </div>
+
+      <div class="rz-final-message">
+        <strong>روژان جان، یه خواهش کوچولو...</strong>
+        <br><br>
+        لطفاً از همین صفحه اسکرین‌شات بگیر و برای امیررضا بفرست تا جوابت رو ببینه و بتونیم با هم حرف بزنیم.
+        <br><br>
+        هر وقت خودت آماده بودی. 🤍
+      </div>
+
+      <div class="rz-final-sign">با مهر و عشق، امیررضا ❤️</div>
+
+      <div class="rz-actions" style="display:grid;grid-template-columns:1fr;gap:10px">
+        <button class="rz-final-action" data-rz-print>
+          📄 چاپ یا ذخیره صفحه
+        </button>
+        <button class="rz-final-action secondary" data-rz-back>
+          ↩️ بازگشت به انتخاب پاسخ
+        </button>
+      </div>
+    `;
+  }
+
+  // دکمه ورود به مرحله آخر فقط پس از نمایش سورپرایز نهایی ظاهر می‌شود.
+  function addFinalEntry() {
+    if (!content.querySelector('[data-action="celebrate"]')) return;
+    if (content.querySelector('[data-rz-entry]')) return;
+
+    const area = document.createElement('div');
+    area.className = 'rz-last-entry';
+    area.innerHTML = `
+      <div class="rz-small">
+        اما امیررضا هنوز یه سؤال آخر برای تو داره...
+      </div>
+      <button type="button" data-rz-entry>
+        💌 دیدن حرف آخر امیررضا
+      </button>
+    `;
+
+    content.appendChild(area);
+  }
+
+  const observer = new MutationObserver(addFinalEntry);
+  observer.observe(content, { childList: true, subtree: true });
+
+  // بررسی صفحه فعلی هم انجام می‌شود.
+  addFinalEntry();
+
+  root.addEventListener('click', function (event) {
+    const entry = event.target.closest('[data-rz-entry]');
+    const answer = event.target.closest('[data-rz-answer]');
+    const back = event.target.closest('[data-rz-back]');
+    const print = event.target.closest('[data-rz-print]');
+
+    if (entry) {
+      showQuestion();
+      return;
+    }
+
+    if (answer) {
+      showAnswer(answer.dataset.rzAnswer);
+      return;
+    }
+
+    if (back) {
+      showQuestion();
+      return;
+    }
+
+    if (print) {
+      window.print();
+    }
+  });
+
+})();
+</script>
+
 </body>
 </html>

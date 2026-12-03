@@ -1104,5 +1104,257 @@
 </script>
 <!-- END ROOZHAN LOVE EXPERIENCE -->
 
+<style>
+/* Final romantic experience */
+.rz-ask-card,
+.rz-answer-card {
+  width: min(92%, 650px);
+  margin: 28px auto;
+  padding: 30px 24px;
+  border: 1px solid rgba(218,175,115,.28);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(42,27,39,.96), rgba(24,22,34,.98));
+  color: #fff8f0;
+  text-align: center;
+  box-shadow: 0 18px 55px rgba(0,0,0,.24);
+  direction: rtl;
+}
+.rz-ask-card h2,
+.rz-answer-card h2 {
+  color: #f2c78e;
+  font-size: clamp(23px, 5vw, 32px);
+  line-height: 1.8;
+  margin: 10px 0 18px;
+}
+.rz-ask-card p,
+.rz-answer-card p {
+  font-size: 16px;
+  line-height: 2.2;
+  color: #f4e8df;
+}
+.rz-heart {
+  font-size: 46px;
+  display: block;
+  margin-bottom: 12px;
+  animation: rzPulse 1.8s infinite;
+}
+@keyframes rzPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+}
+.rz-choice {
+  display: block;
+  width: 100%;
+  margin: 13px 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(242,199,142,.35);
+  border-radius: 15px;
+  background: linear-gradient(120deg,#b77d48,#e2b77f);
+  color: #251a20;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+.rz-choice:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+.rz-choice.secondary {
+  background: rgba(255,255,255,.07);
+  color: #f8e9da;
+}
+.rz-choice.quiet {
+  background: transparent;
+  color: #d8c8c0;
+  border-color: rgba(255,255,255,.16);
+}
+.rz-final-note {
+  margin: 22px 0 5px;
+  padding: 17px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.06);
+  color: #f4d6b7;
+  line-height: 2;
+  font-size: 14px;
+}
+.rz-signature {
+  margin-top: 25px;
+  color: #e7b77d;
+  font-size: 18px;
+  font-weight: 800;
+}
+.rz-screen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 22px;
+}
+.rz-screen-actions button {
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(242,199,142,.35);
+  background: rgba(255,255,255,.08);
+  color: #fff4e8;
+  cursor: pointer;
+  font-weight: 700;
+}
+</style>
+
+<script>
+(function () {
+  const previousScreen = document.getElementById('rz-final-screen');
+
+  if (!previousScreen) {
+    console.warn('صفحه قبلی با شناسه rz-final-screen پیدا نشد.');
+    return;
+  }
+
+  // جلوگیری از اضافه شدن چندباره
+  if (document.getElementById('rz-last-question')) return;
+
+  // درخواست نهایی در انتهای صفحه قبلی
+  const askSection = document.createElement('section');
+  askSection.id = 'rz-last-question';
+  askSection.className = 'rz-ask-card';
+  askSection.innerHTML = `
+    <span class="rz-heart">🤍</span>
+    <h2>روژان جان، یه درخواست آخر...</h2>
+    <p>
+      حالا که تا اینجای مسیر رو با هم اومدی،
+      می‌خوام یه سؤال رو از ته دلم ازت بپرسم...
+    </p>
+    <p>
+      می‌شه بهم یه فرصت بدی؟<br>
+      فرصتی برای اینکه دوباره با هم حرف بزنیم،
+      همدیگه رو بهتر بفهمیم و اگر تو هم خواستی،
+      قدم‌به‌قدم دلخوری‌هامون رو کنار بذاریم؟
+    </p>
+    <p>
+      نمی‌خوام فقط با حرف چیزی رو درست کنم؛
+      دوست دارم با رفتارم نشون بدم که این فرصت برام ارزشمنده.
+    </p>
+    <div class="rz-final-note">
+      تصمیم تو برام محترمه روژان؛ فقط دوست داشتم
+      حرف دلم رو صادقانه بهت بگم.
+    </div>
+    <button class="rz-choice" onclick="rzOpenAnswer('yes')">
+      🤍 باشه، بهت فرصت می‌دم
+    </button>
+    <button class="rz-choice secondary" onclick="rzOpenAnswer('think')">
+      🌙 می‌خوام بیشتر فکر کنم
+    </button>
+    <button class="rz-choice quiet" onclick="rzOpenAnswer('notyet')">
+      🕊️ فعلاً آمادگی ندارم
+    </button>
+  `;
+  previousScreen.appendChild(askSection);
+
+  const answers = {
+    yes: {
+      title: 'ممنون که بهم فرصت دادی، روژانم 🤍',
+      text: `نمی‌دونی همین فرصتی که بهم دادی چقدر برام ارزش داره.
+
+نمی‌خوام قول‌های قشنگی بدم که فقط چند روز قشنگ به نظر برسن. می‌خوام با صبر، توجه و رفتارم نشون بدم که حرف‌هات برام مهمه.
+
+دوست دارم دوباره با هم حرف بزنیم؛ این بار آروم‌تر، صادقانه‌تر و با درک بیشتری از احساسات همدیگه.
+
+قرار نیست همه‌چیز یک‌شبه درست بشه؛ مهم اینه که اگر هر دومون بخوایم، برای بهتر شدنش تلاش کنیم.
+
+من منتظر یه گفت‌وگوی قشنگ با توام.`,
+      ending: 'ممنون که در رو به روی یک شروع دوباره نبستی...'
+    },
+    think: {
+      title: 'باشه روژان جان، بهت زمان می‌دم 🌙',
+      text: `می‌دونم تصمیم گرفتن همیشه آسون نیست و نمی‌خوام برای جواب دادنت عجله‌ای داشته باشی.
+
+فقط می‌خوام بدونی حرف دلم رو از روی علاقه گفتم، نه برای اینکه تحت فشارت بذارم.
+
+هر وقت آماده بودی، دوست دارم با هم حرف بزنیم و بدون قضاوت، احساسات و دلخوری‌هامون رو بشنویم.
+
+زمانت رو داشته باش؛ من به احساست احترام می‌ذارم.`,
+      ending: 'هر وقت خواستی حرف بزنیم، من آماده‌ام.'
+    },
+    notyet: {
+      title: 'ممنون که صادقانه گفتی، روژان 🤍',
+      text: `شاید شنیدن این جواب برام آسون نباشه، اما احساس و تصمیم تو برام محترمه.
+
+نمی‌خوام مجبورت کنم چیزی رو بپذیری که هنوز آمادگی‌ش رو نداری.
+
+فقط امیدوارم بدونی که قصدم از ساختن این صفحه، گفتن حرف‌هایی بود که شاید گفتنشون رو به روت سخت پیدا می‌کردم.
+
+ممنونم که تا اینجا وقت گذاشتی و حرف‌هام رو خوندی.`,
+      ending: 'برات آرامش و روزهای قشنگ آرزو می‌کنم.'
+    }
+  };
+
+  // ساخت سه صفحه مجزا
+  Object.keys(answers).forEach(function (key) {
+    const data = answers[key];
+    const page = document.createElement('section');
+    page.className = 'screen rz-answer-screen';
+    page.id = 'rz-answer-' + key;
+    page.innerHTML = `
+      <div class="rz-answer-card">
+        <span class="rz-heart">${key === 'yes' ? '💛' : key === 'think' ? '🌙' : '🕊️'}</span>
+        <h2>${data.title}</h2>
+        <p style="white-space:pre-line">${data.text}</p>
+        <div class="rz-final-note">
+          ${data.ending}
+        </div>
+        <div class="rz-signature">با مهر، امیررضا</div>
+        <div class="rz-final-note">
+          <strong>روژان جان، اگر به این صفحه رسیدی...</strong><br>
+          لطفاً از همین صفحه اسکرین‌شات بگیر و برام بفرست
+          تا بدونم جوابت رو دیدم و بتونیم با هم حرف بزنیم.
+          <br><br>
+          منتظر پیامت هستم؛ هر وقت خودت آماده بودی. 🤍
+        </div>
+        <div class="rz-screen-actions">
+          <button onclick="rzCopyAnswer('${key}')">کپی متن این صفحه</button>
+          <button onclick="window.print()">چاپ / ذخیره PDF</button>
+          <button onclick="rzBackToQuestion()">بازگشت</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(page);
+  });
+
+  window.rzOpenAnswer = function (key) {
+    const target = document.getElementById('rz-answer-' + key);
+    if (!target) return;
+
+    document.querySelectorAll('.screen').forEach(function (screen) {
+      screen.classList.remove('active');
+    });
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.rzBackToQuestion = function () {
+    document.querySelectorAll('.screen').forEach(function (screen) {
+      screen.classList.remove('active');
+    });
+    previousScreen.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.rzCopyAnswer = async function (key) {
+    const data = answers[key];
+    const message = data.title + '\n\n' + data.text +
+      '\n\n' + data.ending +
+      '\n\nبا مهر، امیررضا';
+
+    try {
+      await navigator.clipboard.writeText(message);
+      alert('متن کپی شد 🤍');
+    } catch (error) {
+      alert('امکان کپی خودکار نبود؛ می‌تونی متن صفحه رو انتخاب و کپی کنی.');
+    }
+  };
+})();
+</script>
+
 </body>
 </html>

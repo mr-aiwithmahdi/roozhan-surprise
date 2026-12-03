@@ -1356,5 +1356,166 @@
 })();
 </script>
 
+<script>
+(function () {
+  function installRoozhanEnding() {
+    const surprise = document.getElementById('lastSurprise');
+    const container = document.querySelector('.shell-inner');
+
+    if (!surprise || !container) return;
+
+    if (document.getElementById('rz-ending-entry')) return;
+
+    const styles = document.createElement('style');
+    styles.textContent = `
+      .rz-ending {
+        direction:rtl;text-align:center;padding:20px 10px;
+        animation:rzFade .5s ease both;
+      }
+      @keyframes rzFade {
+        from{opacity:0;transform:translateY(12px)}
+        to{opacity:1;transform:translateY(0)}
+      }
+      .rz-ending-card {
+        background:linear-gradient(145deg,#fffafd,#fff0f6);
+        border:1px solid #f0cddd;border-radius:24px;
+        padding:25px 20px;color:#80546d;
+        box-shadow:0 12px 35px rgba(180,75,125,.10);
+      }
+      .rz-ending-card h2 {
+        color:#b3467a;font-size:24px;line-height:1.9;
+      }
+      .rz-ending-card p {
+        white-space:pre-line;line-height:2.2;font-size:14px;
+      }
+      .rz-ending-heart {font-size:52px;display:block;margin-bottom:12px}
+      .rz-ending-btn {
+        width:100%;padding:15px 12px;margin-top:12px;
+        border:0;border-radius:14px;
+        background:linear-gradient(120deg,#d94f8c,#ed91b6);
+        color:white;font-family:inherit;font-size:14px;
+        font-weight:800;cursor:pointer;
+      }
+      .rz-ending-btn.alt {
+        background:#fff;color:#a34b76;
+        border:1px solid #edc5d8;
+      }
+      .rz-ending-note {
+        background:#fff0f6;border:1px dashed #e6a9c5;
+        border-radius:15px;padding:17px;margin-top:20px;
+        line-height:2.1;font-size:13px;
+      }
+      .rz-ending-sign {
+        color:#c04781;font-size:17px;font-weight:900;margin-top:22px;
+      }
+    `;
+    document.head.appendChild(styles);
+
+    const entry = document.createElement('button');
+    entry.id = 'rz-ending-entry';
+    entry.className = 'button primary';
+    entry.style.cssText = 'display:block;width:100%;margin-top:20px;';
+    entry.textContent = '💌 روژان، یه حرف آخر هم برات دارم';
+    entry.onclick = () => window.rzEndingShow('question');
+    surprise.appendChild(entry);
+
+    const pages = {
+      question: `
+        <span class="rz-ending-heart">💌</span>
+        <h2>روژان جان، یه درخواست آخر...</h2>
+        <p>حالا که همه مرحله‌ها رو با هم اومدی، می‌خوام یه سؤال رو از ته دلم ازت بپرسم...
+
+میشه بهم یه فرصت بدی؟
+
+فرصتی برای اینکه دوباره با هم حرف بزنیم، دلخوری‌هات رو بشنوم و با رفتارم نشون بدم که چقدر برام مهمی.
+
+نمی‌خوام فقط قول بدم؛ می‌خوام برای جبران تلاش کنم. دلم می‌خواد دوباره کنار هم حال خوب بسازیم، البته فقط اگر تو هم بخوای.</p>
+        <button class="rz-ending-btn" onclick="rzEndingShow('yes')">🤍 باشه، بهت فرصت می‌دم</button>
+        <button class="rz-ending-btn alt" onclick="rzEndingShow('think')">🌙 می‌خوام بیشتر فکر کنم</button>
+        <button class="rz-ending-btn alt" onclick="rzEndingShow('no')">🕊️ فعلاً آمادگی ندارم</button>
+        <div class="rz-ending-sign">با مهر، امیررضا ❤️</div>
+      `,
+      yes: `
+        <span class="rz-ending-heart">💗</span>
+        <h2>ممنون که بهم فرصت دادی!</h2>
+        <p>روژان قشنگم...
+
+این فرصت برای من خیلی ارزشمنده. نمی‌خوام با چندتا حرف قشنگ همه‌چیز رو درست‌شده نشون بدم.
+
+دوست دارم دوباره با هم حرف بزنیم، حرف‌های همدیگه رو بشنویم و من هم با رفتارم برای جبران تلاش کنم.
+
+قرار نیست همه‌چیز یک‌شبه درست بشه؛ اما اگر هر دومون بخوایم، می‌تونیم برای بهتر شدنش قدم برداریم.
+
+مشتاقم دوباره باهات حرف بزنم.</p>
+        <div class="rz-ending-note"><strong>روژان جان، اگر به این صفحه رسیدی...</strong><br><br>لطفاً از همین صفحه اسکرین‌شات بگیر و برام بفرست تا بدونم جوابت رو دیدم و بتونیم با هم حرف بزنیم و من تلاش کنم از دلت دربیارم.<br><br>منتظرتم... 🤍</div>
+        <div class="rz-ending-sign">با عشق، امیررضا</div>
+      `,
+      think: `
+        <span class="rz-ending-heart">🌙</span>
+        <h2>باشه روژان جان، بهت زمان می‌دم.</h2>
+        <p>می‌دونم شاید هنوز برای تصمیم گرفتن آماده نباشی.
+
+نمی‌خوام عجله کنی یا تحت فشارت بذارم. فقط دوست دارم هر وقت خودت آماده بودی، با هم حرف بزنیم و حرف‌های همدیگه رو بشنویم.
+
+احساس و آرامشت برام مهمه.</p>
+        <div class="rz-ending-note">اگر دوست داشتی، از این صفحه اسکرین‌شات بگیر و برام بفرست تا بدونم به اینجا رسیدی. هر وقت آماده بودی، منتظر حرف‌هاتم. 🤍</div>
+        <div class="rz-ending-sign">امیررضا</div>
+      `,
+      no: `
+        <span class="rz-ending-heart">🕊️</span>
+        <h2>ممنون که صادقانه گفتی.</h2>
+        <p>روژان جان...
+
+شاید این جوابی نباشه که دلم می‌خواست، اما به احساست احترام می‌ذارم.
+
+نمی‌خوام مجبورت کنم تصمیمی بگیری که باهاش راحت نیستی.
+
+ممنونم که تا اینجا وقت گذاشتی و حرف‌هام رو خوندی.</p>
+        <div class="rz-ending-note">اگر خواستی، می‌تونی از این صفحه اسکرین‌شات بگیری و برام بفرستی. امیدوارم همیشه دلت آروم باشه. 🤍</div>
+        <div class="rz-ending-sign">با احترام، امیررضا</div>
+      `
+    };
+
+    Object.keys(pages).forEach(function (key) {
+      const section = document.createElement('section');
+      section.className = 'screen rz-ending';
+      section.id = 'rz-ending-' + key;
+      section.innerHTML = `<div class="rz-ending-card">${pages[key]}
+        <button class="rz-ending-btn alt" onclick="window.print()">ذخیره یا چاپ صفحه</button>
+        <button class="rz-ending-btn alt" onclick="rzEndingShow('question')">بازگشت به انتخاب‌ها</button>
+      </div>`;
+      container.appendChild(section);
+    });
+
+    window.rzEndingShow = function (key) {
+      document.querySelectorAll('.screen').forEach(function (s) {
+        s.classList.remove('active');
+      });
+
+      const target = document.getElementById('rz-ending-' + key);
+      if (target) target.classList.add('active');
+
+      const progress = document.getElementById('progressValue');
+      const label = document.getElementById('progressLabel');
+      const count = document.getElementById('progressCount');
+
+      if (progress) progress.style.width = '100%';
+      if (label) label.textContent = 'حرف آخر امیررضا';
+      if (count) count.textContent = '۶ / ۶';
+
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installRoozhanEnding);
+  } else {
+    installRoozhanEnding();
+  }
+})();
+</script>
+</body>
+</html>
+
 </body>
 </html>
